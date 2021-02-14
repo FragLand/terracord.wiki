@@ -1,2 +1,2 @@
-[Commands](Commands)
-[Configuration](Configuration)
+* [Commands](Commands)
+* [Configuration](Configuration)
