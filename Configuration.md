@@ -15,7 +15,7 @@ Anything between `<!--` and `-->` is considered a comment in XML. This particula
 <!-- Terracord configuration version 1.2.2 -->
 ```
 
-This is the opening group section aptly named "configuration". An open element must also be closed later much like in HTML.
+This is the opening group section aptly named `configuration`. An open element must also be closed later much like in HTML.
 ```xml
 <configuration>
 ```
@@ -44,7 +44,7 @@ The bot prefix comes before Discord text channel commands (for example: `!help`)
   <command prefix="!" />
 ```
 
-This option value determines whether (true) or not (false) commands sent from Discord will be visible to Terraria players.
+This option value determines whether (`true`) or not (`false`) commands sent from Discord will be visible to Terraria players.
 ```xml
 <!-- Relay bot commands from Discord to players -->
 <relay commands="true" />
@@ -76,7 +76,7 @@ This option defines the frequency in seconds that the Discord bot should update 
 <topic interval="300" offline="Relay offline" />
 ```
 
-
+This option defines the color of Terraria chat messages sent from Discord. The data is in RGB (red, green, and blue) format and the possible values range from `0` to `255`.
 ```xml
   <!-- Terraria broadcast color in RGB -->
   <color red="255" green="215" blue="0" />
@@ -112,56 +112,67 @@ This option defines the frequency in seconds that the Discord bot should update 
 <leave text="**:red_circle: %p% has left the server.**" />
 ```
 
+This option determines how Terraria broadcast messages appear to Discord users. `%m%` is a placeholder that gets expanded as the broadcast message from Terraria. `**` indicates the start and end of text that should be marked as bold in Discord. `:mega:` is the name of the megaphone emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`.
 ```xml
 <!-- Message sent to Discord text channel when a broadcast is sent from the game -->
 <broadcast text="**:mega: Broadcast:** %m%" />
 ```
 
+This option determines how Terraria chat messages appear to Discord users. `%p%` is a placeholder that gets expanded as the Terraria player who sent the message. `%m%` is the chat message from Terraria. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML. `**` indicates the start and end of text that should be marked as bold in Discord.
 ```xml
 <!-- Message sent to Discord text channel when a player chats in the game -->
 <player text="**&lt;%p%&gt;** %m%" />
 ```
 
+This option determines how Discord messages appear to Terraria players. `%u%` is a placeholder that gets expanded as the Discord user who sent the message. `%m%` is the message from Discord. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML.
 ```xml
 <!-- Message sent to game when a user chats in the Discord text channel -->
 <chat text="&lt;%u%@Discord&gt; %m%" />
 ```
 
+If this option is set to `true`, Discord messages are not displayed to Terraria players.
 ```xml
 <!-- Toggle Discord chat displayed in game -->
 <ignore chat="false" />
 ```
 
+All chat messages from the Discord text channel and Terraria players are logged if this option is set to `true`.
 ```xml
 <!-- Log all chat messages -->
 <log chat="true" />
 ```
 
+Setting a numeric value for this option causes messages from Discord to be truncated after the number of characters in the message exceeds this value. A value of `0` (zero) means that Terracord will not truncate messages.
 ```xml
 <!-- Maximum length allowed in game for received Discord messages (0 = unlimited) -->
 <message length="0" />
 ```
 
+Enabling debug mode increases the quantity of log information.
 ```xml
 <!-- Debug mode -->
 <debug mode="false" />
 ```
 
+This option sets the locale which pertains to regional date and number formatting. See the [[table of locales|Locales]] for supported values.
 ```xml
 <!-- Locale -->
 <locale string="en-US" />
 ```
 
+This option sets the timestamp format used for logging. See [here](https://docs.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) for a list of formatting specifiers.
 ```xml
 <!-- Timestamp format -->
 <timestamp format="MM/dd/yyyy HH:mm:ss zzz" />
 ```
 
+This option determines whether (`true`) or not (`false`) TShock exits if an exception is encountered in Terracord.
 ```xml
 <!-- Terminate TShock when an error is encountered -->
 <exception abort="false" />
 ```
 
+This closes the `configuration` element and marks the end of the file.
 ```xml
 </configuration>
 ```
