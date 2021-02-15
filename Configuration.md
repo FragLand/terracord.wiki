@@ -97,22 +97,25 @@ This option defines the color of Terraria chat messages sent from Discord. The d
 <available text="**:white_check_mark: Relay available.**" />
 ```
 
+This option determines how the notification sent to Discord appears when the relay goes offline.
 ```xml
 <!-- Message sent to Discord text channel when the relay is shutting down -->
 <unavailable text="**:octagonal_sign: Relay shutting down.**" />
 ```
 
+This option determines how Terraria player join events appear in Discord. `%p%` is a placeholder that gets expanded as the Terraria player who joined the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:green_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a player joins the game -->
 <join text="**:green_circle: %p% has joined the server.**" />
 ```
 
+This option determines how Terraria player leave events appear in Discord. `%p%` is a placeholder that gets expanded as the Terraria player who left the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:red_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a player leaves the game -->
 <leave text="**:red_circle: %p% has left the server.**" />
 ```
 
-This option determines how Terraria broadcast messages appear to Discord users. `%m%` is a placeholder that gets expanded as the broadcast message from Terraria. `**` indicates the start and end of text that should be marked as bold in Discord. `:mega:` is the name of the megaphone emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`.
+This option determines how Terraria broadcast messages appear to Discord users. `%m%` is a placeholder that gets expanded as the broadcast message from Terraria. `**` indicates the start and end of text that should be marked as bold in Discord. `:mega:` is the name of the megaphone emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a broadcast is sent from the game -->
 <broadcast text="**:mega: Broadcast:** %m%" />
