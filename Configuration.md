@@ -82,22 +82,25 @@ This option defines the color of Terraria chat messages sent from Discord. The d
   <color red="255" green="215" blue="0" />
 ```
 
+These options control whether or not Terraria game broadcasts, Terraria player chat, and Terraria world saves are displayed in the Discord text channel.
 ```xml
 <!-- Toggle broadcasts, chat, and world saves displayed in Discord -->
 <silence broadcasts="false" chat="false" saves="false" />
 ```
 
+Setting this option to `true` will send a message to the Discord text channel when the relay reconnects to Discord after losing connection.
 ```xml
 <!-- Notify Discord channel of relay availability after restoring the connection -->
 <announce reconnect="true" />
 ```
 
+This option determines how the notification message sent to Discord appears when the relay comes online. `**` indicates the start and end of text that should be marked as bold in Discord. `:white_check_mark:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following 
 ```xml
 <!-- Message sent to Discord text channel when the relay becomes available -->
 <available text="**:white_check_mark: Relay available.**" />
 ```
 
-This option determines how the notification sent to Discord appears when the relay goes offline.
+This option determines how the notification message sent to Discord appears when the relay goes offline. `**` indicates the start and end of text that should be marked as bold in Discord. `:octagonal_sign:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when the relay is shutting down -->
 <unavailable text="**:octagonal_sign: Relay shutting down.**" />
