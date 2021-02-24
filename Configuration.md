@@ -97,43 +97,43 @@ Setting this option to `true` will send a message to the Discord text channel wh
 This option determines how the notification message sent to Discord appears when the relay comes online. `**` indicates the start and end of text that should be marked as bold in Discord. `:white_check_mark:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following 
 ```xml
 <!-- Message sent to Discord text channel when the relay becomes available -->
-<available text="**:white_check_mark: Relay available.**" />
+<available text="**:white_check_mark: Relay online.**" />
 ```
 
 This option determines how the notification message sent to Discord appears when the relay goes offline. `**` indicates the start and end of text that should be marked as bold in Discord. `:octagonal_sign:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when the relay is shutting down -->
-<unavailable text="**:octagonal_sign: Relay shutting down.**" />
+<unavailable text="**:octagonal_sign: Relay offline.**" />
 ```
 
-This option determines how Terraria player join events appear in Discord. `%p%` is a placeholder that gets expanded as the Terraria player who joined the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:green_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
+This option determines how Terraria player join events appear in Discord. `$player_name` is a placeholder that gets expanded as the Terraria player who joined the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:green_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a player joins the game -->
-<join text="**:green_circle: %p% has joined the server.**" />
+<join text="**:green_circle: $player_name has joined the server.**" />
 ```
 
-This option determines how Terraria player leave events appear in Discord. `%p%` is a placeholder that gets expanded as the Terraria player who left the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:red_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
+This option determines how Terraria player leave events appear in Discord. `$player_name` is a placeholder that gets expanded as the Terraria player who left the game. `**` indicates the start and end of text that should be marked as bold in Discord. `:red_circle:` is the name of an emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a player leaves the game -->
-<leave text="**:red_circle: %p% has left the server.**" />
+<leave text="**:red_circle: $player_name has left the server.**" />
 ```
 
-This option determines how Terraria broadcast messages appear to Discord users. `%m%` is a placeholder that gets expanded as the broadcast message from Terraria. `**` indicates the start and end of text that should be marked as bold in Discord. `:mega:` is the name of the megaphone emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
+This option determines how Terraria broadcast messages appear to Discord users. `$message` is a placeholder that gets expanded as the broadcast message from Terraria. `**` indicates the start and end of text that should be marked as bold in Discord. `:mega:` is the name of the megaphone emoji in Discord. Custom Discord server emojis may be used by specifying the following format: `<:custom_name:813473461247362513>`
 ```xml
 <!-- Message sent to Discord text channel when a broadcast is sent from the game -->
-<broadcast text="**:mega: Broadcast:** %m%" />
+<broadcast text="**:mega: Broadcast:** $message" />
 ```
 
-This option determines how Terraria chat messages appear to Discord users. `%p%` is a placeholder that gets expanded as the Terraria player who sent the message. `%m%` is the chat message from Terraria. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML. `**` indicates the start and end of text that should be marked as bold in Discord.
+This option determines how Terraria chat messages appear to Discord users. `$player_name` is a placeholder that gets expanded as the Terraria player who sent the message. `$message` is the chat message from Terraria. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML. `**` indicates the start and end of text that should be marked as bold in Discord.
 ```xml
 <!-- Message sent to Discord text channel when a player chats in the game -->
-<player text="**&lt;%p%&gt;** %m%" />
+<player text="**&lt;$player_name&gt;** $message" />
 ```
 
-This option determines how Discord messages appear to Terraria players. `%u%` is a placeholder that gets expanded as the Discord user who sent the message. `%m%` is the message from Discord. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML.
+This option determines how Discord messages appear to Terraria players. `$user_name` is a placeholder that gets expanded as the Discord user who sent the message. `$message` is the message from Discord. `&lt;` and `&gt;` are required here to escape the `<` (less than) and `>` (greater than) characters within XML.
 ```xml
 <!-- Message sent to game when a user chats in the Discord text channel -->
-<chat text="&lt;%u%@Discord&gt; %m%" />
+<chat text="&lt;$user_name@Discord&gt; $message" />
 ```
 
 If this option is set to `true`, Discord messages are not displayed to Terraria players.
