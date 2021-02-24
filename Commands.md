@@ -28,6 +28,7 @@ You can additionally control whether or not commands sent from Discord are displ
 | help | Display command list |
 | playerlist | Display online players |
 | serverinfo | Display server details |
+| setgame `[status]` | Set Discord bot game/playing status |
 | uptime | Display plugin uptime |
 
 ## TShock Commands
